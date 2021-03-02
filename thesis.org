@@ -1,0 +1,116 @@
+* thesis
+object detection w/ E-field
+compute changes in E-field
+done w/ <100 diff
+** notes
+explain quotes
+to a masters student/reviewer whos
+heard of fem / spec but
+never heard of fish
+* theory
+[elmer]
+Discontinuous mesh for internal jumps
+** fish model (Chan/ Bab)
+bab: 2D, me: 3D
+alg
+assumptions: sphere, unif field
+accuracy
+ele image for obj size + geo in non-unif E-field
+
+analytical solution
+dim + size of charge plane
+sweeping tail charge
+Shifman: regression sum of gaussian
+** dielectric (Jackson/ Griffins)
+context for problem
+solutions exists, not in detail
+weak form satisfies internal BC?
+** fem (Lars)
+*** TODO 1D ideas
+1D demo with 1 \delta source
+var coefficient
+eng ele book: coeff cnst in triangle
+looking for non smooth / singular data
+
+linear test function: 1D Laplace equation
+solution: LC of basis functions
+weak formulation of singular data
+element size = integral in WF
+material jump discontinuity
+	+ internal bound weak form, non smooth coefficient ok
+point-wise error
+* methods
+** fem (tut)
+[the-finite-element-method]
+the differentiation is moved from a (and u') to v by using integration by parts
+
+mesh refinement:
+filter mesh data (cell coords)
+
+** iterative solver
+[[https://fenicsproject.org/pub/tutorial/sphinx1/._ftut1006.html#working-with-linear-solvers]]
+#+BEGIN_QUOTE
+  Sparse LU default
+  recommended for up to a few thousand unknowns, many 2D and smaller 3D problems
+  becomes slow, quickly runs out of memory for larger problems
+  instead use iterative methods, faster and require much less memory
+#+END_QUOTE
+** convergence
+[[https://fenicsproject.org/pub/tutorial/sphinx1/._ftut1003.html#computing-the-error]]
+[[https://www.comsol.com/support/knowledgebase/1261]]
+#+BEGIN_QUOTE
+  it is also possible, albeit less common, to study the effect of increasing element order
+#+END_QUOTE
+** BCs
+[[https://www.comsol.com/paper/fem-convergence-for-pdes-with-point-sources-in-2-d-and-3-d-26022]]
+#+BEGIN_QUOTE
+  choose the boundary condition function consistent with $u_{true}(x)$
+#+END_QUOTE
+** TODO [#A] pure Neumann demo
+see if vanish at boundary
+no DoF if source?
+lag multiplier if no source?
+** dirchlet
+\epsilon on big enough boundary
+** 4 regions
+*** TODO [#A] objects: sphere, ovoid, polygon (cuboid)
+small object for converging
+perturbations (around object)
+environment: coarse outside, decays 1/r^3 in Bab
+* visualization
+filter: see shape of E-field (dipole)
+colors: show non-unif decay
+contour: shape
+** TODO [#A] empty field (contour)
+4 \times 10
+q = 20 / # of charges
+** pert field
+filter low values
+** electric image
+charge plane normal to object
+z = 0
+*** TODO [#A-] check solution with analytical in Bab (7)
+** [#C] noise field
+inside receptor
+environment
+multiple slow objects
+error smaller than noise
+* verification
+boundary error + point wise error
+** TODO [#A] point-wise convergence
+where object centre would be
+table: num refinements & overall cells, perturbation on z=0 (head of fish)
+*** single charge
+$\Phi ( r) =\frac{1}{4\pi \epsilon _{0}}\frac{Q}{r}$
+1 point
+*** charge plane (array) (empty)
+**** 3 points
+7 \hat k
+4 i
+4 i + 3 j
+** TODO [#A] boundary convergence
+show image/perturbation \approx 0 on boundary, independent of R
+table: boundary @ Rs, 1 point charge, convergence
+# error on boundary: more interested in perturbation
+* appendix
+self contained tutorial (code snippets)

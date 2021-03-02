@@ -1,0 +1,201 @@
+#+TITLE:     Electrolocation with Active Electric Field
+#+AUTHOR:    Max Sun
+#+EMAIL:     yi.sun1@uoit.net
+#+startup: beamer
+#+LaTeX_CLASS: beamer
+#+OPTIONS: H:3 toc:nil
+# #+BEAMER_OUTER_THEME: shadow
+# #+BEAMER_THEME: Malmoe
+#+BEAMER_THEME: Luebeck
+# #+BEAMER_THEME: Copenhagen
+# #+BEAMER_THEME: Warsaw
+
+* Intro
+** Electrolocation
+*** @@latex:\subsecname@@
+**** 
+  :PROPERTIES:
+  :BEAMER_COL: 0.48
+  :END:
+- Some fish can detect object in murky water
+# sharks receptor on nose
+- How do they do it? 'see' change in electric field
+- Pick up perturbation on their skin (receptor plane)
+- Same ability, different methods
+
+**** 
+  :PROPERTIES:
+  :BEAMER_COL: 0.48
+  :END:
+  #+ATTR_LATEX: :height 0.5\textheight
+  #+CAPTION: Electroreception (Wikipedia)
+  [[https://upload.wikimedia.org/wikipedia/commons/5/52/Active_electro.png]]
+
+*** 
+#+begin_quote
+  Weakly electric fish are able to detect and localize prey
+  based on microvolt-level perturbations
+  in the fish's self-generated electric field [fn:1]
+#+end_quote
+- We can simulate that
+- with finite elements method (FEM) and FEniCS
+
+Why do it?
+- Electrosensory robots [fn:2]
+- understand & test tech
+- understand fish behaviour
+- Test analytical approx for sphere
+
+[fn:1] Chen 2005
+# inspired
+[fn:2] Lebastard et al., 2016; Solberg et al., 2008
+
+*** How it works
+**** 
+  :PROPERTIES:
+  :BEAMER_COL: 0.48
+  :END:
+  - Conductors/dielectrics perturbs its generated field
+  - Electrical properties of different objects: diff perturbations
+**** 
+  :PROPERTIES:
+  :BEAMER_COL: 0.48
+  :END:
+  #+ATTR_LATEX: :height 0.5\textheight
+  #+CAPTION: Elephantfish (Wikipedia: Electroreception)
+  [[https://upload.wikimedia.org/wikipedia/commons/2/20/Scene_analysis_in_electroreception.jpg]]
+
+* Model
+** Idea
+*** @@latex:\subsecname@@
+- Compute perturbation in field (diff in electrostatic potential)
+- Variable coefficient Poisson equation
+in 3D
+- Infinite domain, approximate on finite mesh
+- Natural (Neumann) BC: ($\nabla \psi \cdotp \vec n = 0$) on boundary
+
+Model field as
+# not the body, nonlinear interaction
+- Self-generated field: plane of point charges
+- flat fish in 3D
+
+** Assumptions
+*** @@latex:\subsecname@@
+- Linear, homogeneous, isotropic sphere and cube
+- No fish body, just receptor and charge plane
+  - If uniform body, change magnitude only not shape
+** Formulation
+*** Formulation
+\begin{equation*}
+\epsilon _{e} \nabla ^{2}\underbrace{\psi _{e}}_{\text{Empty field}} =\underbrace{\sum q_{i} \delta (x_{i} )}_{\text{point sources}}
+\end{equation*}
+- sum of \(\delta(x_{i})\)s approximates generated field [fn:chens]
+
+- Field perturbed by dielectric object $S$ ($\psi _{o}$):
+  $$\nabla \cdotp (\epsilon \nabla \psi _{o} )=\sum q_{i} \delta (x_{i} ), \qquad
+  \epsilon =\begin{cases}
+  \epsilon _{i} & \text{internal to } S\\
+  \epsilon _{e} & \text{external to } S
+  \end{cases}$$
+
+$$\underbrace{\delta \psi }_{\text{Perturbation}} =\psi _{o} -\psi _{e}$$
+[fn:chens] Chen 2005
+
+* Methods
+** FEniCS
+*** FEniCS
+**** 
+  :PROPERTIES:
+  :BEAMER_COL: 0.48
+  :END:
+- open-source FEM solver for PDEs
+- components for:
+  - C++ backend, Python interface (DOLFIN)
+  - Compiler for math expressions (FFC)
+  - Generating FE basis functions (FIAT)
+  - Language for variational problems (UFL)
+  - Mesh generation (mshr)
+
+**** 
+  :PROPERTIES:
+  :BEAMER_COL: 0.48
+  :END:
+  [[https://i2.wp.com/fenicsproject.org/wp-content/uploads/2016/12/cropped-fenics-logo-transparent-512-512.png]]
+
+** FEM
+*** Variational Formulation [fn:fen]
+- Multiply the PDE by a function $v$
+- Integrate the resulting equation over the domain $\Omega$
+\begin{equation*}
+\int _{\Omega }[ \nabla \cdotp (\epsilon \nabla \psi _{o} )] v\ \mathrm{d} x=\int _{\Omega } fv\ \mathrm{d} x=\sum q_{i}\int _{\Omega } \delta (x_{i} )v\ \mathrm{d} x
+\end{equation*}
+- Integrate by parts
+\begin{equation*}
+\int _{\Omega } \epsilon \nabla \psi _{o} \cdotp \nabla v\ \mathrm{d} x=\sum q_{i} v(x_{i} )
+\end{equation*}
+- Weaker continuity requirement on $\epsilon\psi _{o}$
+[fn:fen] The FEniCS Tutorial
+
+*** FE Basis
+**** 
+  :PROPERTIES:
+  :BEAMER_COL: 0.48
+  :END:
+- finite element function $u$ is expressed as a linear combination of basis functions $\phi _{j}$
+\begin{equation*}
+u\approx \sum U_{j} \phi _{j}
+\end{equation*}
+- sub $u$ into variational problem and solve for $U_{j}$
+
+**** example basis $\phi _{j}$
+  :PROPERTIES:
+  :BEAMER_COL: 0.48
+  :END:
+  example basis $\phi _{j}$
+  approximates discrete delta: exact accuracy on grid functions
+  #+ATTR_LATEX: :height 0.4\textheight
+  #+CAPTION: Triangular function (Wikipedia)
+  [[https://upload.wikimedia.org/wikipedia/commons/c/c8/Triangular_function.svg]]
+
+* Verification
+** refinement
+*** 
+- error near singularity and object
+- mark then refine
+*** Convergence
+- No analytical solution on finite domain
+- Test problem: single point charge
+\begin{equation*}
+\nabla ^{2} \psi =q\delta ( 0)
+\end{equation*}
+- Analytical solution on infinite domain:
+\begin{equation*}
+\psi =\frac{q}{\epsilon | \mathbf{r}| }
+\end{equation*}
+- Choose R to approximate infinite domain
+- Point-wise error where perturbation occurs
+- 3 parameters: R, initial cells, refinements
+
+*** 
+- Dir BC: 2 refinements
+- 64: more points on boundary
+- interpolation error
+|   |     |       |           | initial cells |            |
+|   |     |       |        16 |            32 |         64 |
+|---+-----+-------+-----------+---------------+------------|
+|   |  50 | \vert | 3.141E-02 |    -1.336E-04 | -8.438E-04 |
+| R |  75 | \vert | 3.371E-02 |    -8.959E-04 | -2.021E-03 |
+|   | 100 | \vert | 1.043E-02 |    -9.038E-03 | -2.091E-03 |
+
+* conclusion
+*** @@latex:\subsecname@@
+    Works on test problems
+    Perturbations happen
+
+Future Work
+- Viable for test sensitivity to geometry
+- Use HPC
+- Modelling package
+- Time dependent simulations
+- Size & geometry of object in non uniform field?
+
