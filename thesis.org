@@ -1,3 +1,17 @@
+mpi fenics code: docker
+test i/o on docker
+add shell scripts
+instructions for CC
+extendisble
+
+ssh, show convergence on CC
+run on mpi (all processors: 16 * 4)
+5M doF ~~ convergence
+save mesh table
+
+extra refines on object boundary -> convergence
+
+convert to tutorial
 * thesis
 object detection w/ E-field
 compute changes in E-field

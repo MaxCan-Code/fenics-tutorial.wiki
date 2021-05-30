@@ -1,26 +1,24 @@
 services:
   fenics-compose:
-        build: .
-        volumes:
-            - ../tests:/home/fenics/shared/tests
-        ports:
-            - 8888:8888
-        # deploy:
-        #   resources:
-        #     limits:
-        #       memory: 6GB
-        #     reservations:
-        #       memory: 6GB
+    build: .
+    volumes:
+      - ../tests:/home/fenics/shared/tests
+    ports:
+      - 8888:8888
+    deploy:
+      resources:
+        limits:
+          memory: 6GB
+          reservations:
+            memory: 6GB
 
 # services:
 #   fenics-compose:
-#         image: quay.io/fenicsproject/stable
-#         working_dir: /home/fenics
-#         volumes:
-#             - .:/home/fenics/shared
-#         ports:
-#             - 8888:8888
-
-#         command: 'sudo sed -ir "282 s/^/#/" /usr/local/lib/python3.6/dist-packages/dolfin/common/plotting.py'
-
-#         entrypoint: ["jupyter", "lab", "--ip=0.0.0.0", "--allow-root"]
+#     image: quay.io/fenicsproject/stable
+#     working_dir: /home/fenics
+#     volumes:
+#       - .:/home/fenics/shared
+#     ports:
+#       - 8888:8888
+#     command: 'sudo sed -ir "282 s/^/#/" /usr/local/lib/python3.6/dist-packages/dolfin/common/plotting.py'
+#     entrypoint: ["jupyter", "lab", "--ip=0.0.0.0", "--allow-root"]
