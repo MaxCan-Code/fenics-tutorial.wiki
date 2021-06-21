@@ -1,24 +1,54 @@
-mpi fenics code: docker
-test i/o on docker
-add shell scripts
-instructions for CC
-extendisble
+Richard: centralized storage space like CC
 
-ssh, show convergence on CC
-run on mpi (all processors: 16 * 4)
+singularity run: not in issues
+sing -d run => d/c
+custome %runscript from docker (~/sbin/my_init~)
+sing exec mpirun -> 4 containers (expected in doc?)
+
+- [X] install singularity
+sftp && chmox u+rx *.sif
+- [X] check mpi
+mpirun -V => (Open MPI) 1.10.2
+singularity mpirun -V => mpich 3.3a2
+make sure fenics img uses mpich
+
+- [ ] test w/ small params
+
+- [ ] mcs for time estimate
+"quick" start
+cpu hrs & mem for estimate
+shell singu => mpirun
+log mpi mem/time (-profile flag, not much in mpich)
+conventional logging tools (~time~, ~htop~ in each -n, mpi4py?)
+verify parallel mpi
+check processors in ~htop~ in mcs
+automatic mpi?
+mesh gen > linear solve for smaller dof?
+send brief term outputs
+
+- [ ] mcs i/o
+  ./*.sif auto binds pwd, easy io
+  cd ~/projects && sbatch
+support@CC:
+basic strat for making sure code runs
+
+convert to tutorial
+instructions for CC
+extensible package
+
+mpirun -n $all_processors=16 * 4
 5M doF ~~ convergence
 save mesh table
 
-extra refines on object boundary -> convergence
+extra refines on object boundary ~> convergence
 
-convert to tutorial
 * thesis
 object detection w/ E-field
 compute changes in E-field
 done w/ <100 diff
 ** notes
 explain quotes
-to a masters student/reviewer whos
+to a masters student/reviewer who's
 heard of fem / spec but
 never heard of fish
 * theory
@@ -27,14 +57,14 @@ Discontinuous mesh for internal jumps
 ** fish model (Chan/ Bab)
 bab: 2D, me: 3D
 alg
-assumptions: sphere, unif field
+assumptions: sphere, uniform field
 accuracy
 ele image for obj size + geo in non-unif E-field
 
 analytical solution
 dim + size of charge plane
 sweeping tail charge
-Shifman: regression sum of gaussian
+Shifman: regression sum of Gaussian
 ** dielectric (Jackson/ Griffins)
 context for problem
 solutions exists, not in detail
@@ -84,7 +114,7 @@ filter mesh data (cell coords)
 see if vanish at boundary
 no DoF if source?
 lag multiplier if no source?
-** dirchlet
+** Dirichlet
 \epsilon on big enough boundary
 ** 4 regions
 *** TODO [#A] objects: sphere, ovoid, polygon (cuboid)
@@ -93,7 +123,7 @@ perturbations (around object)
 environment: coarse outside, decays 1/r^3 in Bab
 * visualization
 filter: see shape of E-field (dipole)
-colors: show non-unif decay
+colors: show non-uniform decay
 contour: shape
 ** TODO [#A] empty field (contour)
 4 \times 10
