@@ -16,8 +16,7 @@ make sure fenics img uses mpich
 
 - [ ] mcs for time estimate
 "quick" start
-cpu hrs & mem for estimate
-shell singu => mpirun
+- [X] CPU hrs & mem for estimate: took in jupyter
 log mpi mem/time (-profile flag, not much in mpich)
 conventional logging tools (~time~, ~htop~ in each -n, mpi4py?)
 verify parallel mpi
@@ -25,12 +24,16 @@ check processors in ~htop~ in mcs
 automatic mpi?
 mesh gen > linear solve for smaller dof?
 send brief term outputs
-
+sing mounts ~ not pwd
 - [ ] mcs i/o
   ./*.sif auto binds pwd, easy io
   cd ~/projects && sbatch
-support@CC:
-basic strat for making sure code runs
+
+support@CC: (cc Greg)
+sif file (instructions)
+- [ ] 1 big solve (2G on mcs)
+basic strat for making sure mpi runs
+slurm logging tools
 
 convert to tutorial
 instructions for CC
@@ -41,6 +44,11 @@ mpirun -n $all_processors=16 * 4
 save mesh table
 
 extra refines on object boundary ~> convergence
+
+#+begin_src sh
+ git clone https://github.com/hpcng/singularity.git &&     cd singularity &&     git checkout v3.7.0
+ export VERSION=1.14.12 OS=linux ARCH=amd64 &&     wget https://dl.google.com/go/go$VERSION.$OS-$ARCH.tar.gz &&     sudo tar -C /usr/local -xzvf go$VERSION.$OS-$ARCH.tar.gz &&     rm go$VERSION.$OS-$ARCH.tar.gz
+#+end_src
 
 * thesis
 object detection w/ E-field
