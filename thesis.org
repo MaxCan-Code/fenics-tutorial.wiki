@@ -45,9 +45,21 @@ save mesh table
 
 extra refines on object boundary ~> convergence
 
+** singularity cmds
 #+begin_src sh
- git clone https://github.com/hpcng/singularity.git &&     cd singularity &&     git checkout v3.7.0
- export VERSION=1.14.12 OS=linux ARCH=amd64 &&     wget https://dl.google.com/go/go$VERSION.$OS-$ARCH.tar.gz &&     sudo tar -C /usr/local -xzvf go$VERSION.$OS-$ARCH.tar.gz &&     rm go$VERSION.$OS-$ARCH.tar.gz
+  git clone https://github.com/hpcng/singularity.git &&     cd singularity &&     git checkout v3.7.0
+  export VERSION=1.14.12 OS=linux ARCH=amd64 &&     wget https://dl.google.com/go/go$VERSION.$OS-$ARCH.tar.gz &&     sudo tar -C /usr/local -xzvf go$VERSION.$OS-$ARCH.tar.gz &&     rm go$VERSION.$OS-$ARCH.tar.gz
+
+  docker compose down && docker compose up -d
+  docker exec -it singular-poisson_singularity_1 singularity exec FEniCS-pandas.sif
+  docker exec -it singular-poisson_singularity_1 ./FEniCS-pandas.sif
+  docker exec -it singular-poisson_singularity_1 singularity run --writable-tmpfs FEniCS-pandas.sif su - fenics
+  docker exec -it singular-poisson_singularity_1 singularity exec FEniCS-pandas.sif mpirun -n 4 -profile python3 -B /home/fenics/demo/python/documented/singular-poisson/demo_singular-poisson.py
+
+  cd ~/vc/projects/thesis/singular-poisson
+  caffeinate docker run --privileged -it --rm -v $(pwd):/root quay.io/singularity/singularity:v3.7.3-slim build root/FEniCS-pandas.{sif,def}
+  caffeinate docker exec -it singular-poisson_singularity_1 singularity build FEniCS-pandas.{sif,def}
+  caffeinate docker exec -it singular-poisson_singularity_1 singularity build FEniCS-dev-base.sif docker://quay.io/fenicsproject/dev
 #+end_src
 
 * thesis
