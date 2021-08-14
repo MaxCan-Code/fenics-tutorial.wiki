@@ -1,0 +1,69 @@
+* Max Sun
+| [[yi.sun1@uoit.net]] | [[https://ca.linkedin.com/in/max-sun-uoit][LinkedIn]] |
+# ** Qualifications
+** Education
++ Bachelor of Science - Applied and Industrial Mathematics Co-op
++ Minor: Computational Science | Sept. 2017 - Apr. 2021
++ University of Ontario Institute of Technology (UOIT), Oshawa, ON
+** COMMENT Relevant Courses
++ Computational sci i (Python) [[https://github.com/MaxCan-Code/MATH2072][GitHub]]
++ Computer Graphics and Visualization (C++) [[https://github.com/MaxCan-Code/CSCI-3090][GitHub]]
++ Simulation and Modeling (Python) [[https://github.com/MaxCan-Code/CSCI-3010][GitHub]]
+** Research Interests
+# important for research, see an20 career fair +
+open source software for researchers
+** Research Experience
+Undergrad Thesis Student | Sep 2020 - Present
+Faculty of Science & [[http://claimlab.science.uoit.ca/people/#1452794375773-856791ac-e3ac][CLAIM]]
+      + Project Title: Mathematical Models for electro-location
+      + Supervisor: Dr. Greg Lewis
+
+	Summer Research Assistant | May 2019 - Aug 2019
+	Faculty of Science & [[http://claimlab.science.uoit.ca/people/#1452794375773-856791ac-e3ac][CLAIM]]
+	+ Project Title: The Mathematics of Politics
+	+ Supervisor: Dr. Sean Bohun
+	+ Researched ways to quantify power and applied those to the US presidential election
+	+ Generated the voting power of the electoral college in Python [[https://github.com/MaxCan-Code/powerindex][GitHub]]
+	+ Completed co-op work term report on research project
+	+ Attended Research Award Recognition Event [[https://shared.uoit.ca/shared/department/research/documents/undergraduate-research-award-recognition-event/final-ura-booklet-tuesday-aug-6-2019-.pdf][Event Program]]
+
+	  Summer Research Assistant | May 2018 - Aug 2018
+	  Faculty of Engineering & [[http://siliconhall.info/people/#Research_Assistants_Interns][Silicon Hall]]
+	  + Project Title: Conductivity Manipulation of Graphene-Infused PCL Electrospun Nanofiber
+	  + Supervisor: Dr. Amirkianoosh Kiani
+	  + Produced and measured nanofibers using lab equipment
+
+** Presentations
++ Simulating the Geometry of Crystal Growth, Canadian Undergraduate Mathematics Conference | August 2020 [[https://cumc.math.ca/2020/registration]]
++ Using Slack for Course Communication and Discussion, 3rd Symposium for Effective Teaching and Learning in the Sciences (Joint presentation) | July 2020 [[http://edsymposium.science.uoit.ca]]
++ Conductivity Manipulation of Graphene-Infused PCL Electrospun Nanofiber | August 2018, Student Research Showcase (Poster)
+
+** COMMENT Projects
+Simulating the Geometry of Crystal Growth [[https://github.com/MaxCan-Code/CSCI-3010][GitHub]]
+** COMMENT Conferences
++ sim world [[https://engage.ansys.com/webmail/829963/27197761/8dd00ddabc48f2be7c796c20c713550cb83f4b87833cc332a3871cf990b0f38a]]
++ scipy20 [[https://www.scipy2020.scipy.org/schedule]]
++ an20 [[https://www.siam.org/conferences/cm/program/program-and-abstracts/an20-program-abstracts]]
++ sc20 [[https://sc20.supercomputing.org/attend/register]]
+
+** Awards
++ Natural Sciences and Engineering Research Council of Canada Undergraduate Student Research Award (NSERC USRA) | May 2019
+  # Scored 4 and ranked 1576.5 out of 4,623 students (top 34%) in the Putnam Mathematical Competition | Feb 2019
+  + NSERC USRA  | May 2018
+  + Certificate of Achievement: Mathematical Contest in Modeling (MCM)  | April 2018/19
+
+** Extracurricular Activities
+# Manages the Computer Science community on Discord
+# Volunteer for engineering outreach events
+Team member in the Mathematical Contest in Modelling (MCM) (2018, 2019, 2020)
+# Contestant in the Putnam Mathematical Competition (2018, 2019, 2020)
+
+** Skills
++ org-mode
++ vim
++ $\LaTeX{}$
+  # \LaTeX{}: written and converted 10+ course assignments from \LaTeX{} to various formats
+  # \LaTeX{}: written  10+ course assignments in \LaTeX{}
+
+  # MATLAB: wrote camera capture code as an volunteer in \href{ https://www.avec-lab.com/our-people}{AVEC lab}
+  \end{document}
