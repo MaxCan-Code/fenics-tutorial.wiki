@@ -1,1 +1,119 @@
-cv
+#+title: \Huge\vspace{-1em}\textbf{Max Sun}
+#+email: yi.sun1@uoit.net
+#+author: \url{{{{email}}}} \enspace
+#+author: \url{https://ca.linkedin.com/in/max-sun-uoit}
+# https://stackoverflow.com/a/67742166
+# https://tex.stackexchange.com/a/74354
+
+#+options: toc:nil num:nil date:nil
+#+latex_header: \usepackage[margin=2cm, nohead]{geometry}
+#+latex_header: \usepackage{hyperref}
+#+latex_header: \usepackage[compact]{titlesec}
+#+latex_header: \titleformat{\section}{\Large\sc}{}{}{}[\titlerule]
+#+latex_header: \titleformat*{\subsection}{\large\sc}
+# https://www.overleaf.com/learn/latex/How_to_write_a_LaTeX_class_file_and_design_your_own_CV_(Part_1)
+
+\thispagestyle{empty}
+\pagestyle{empty}
+
+* COMMENT Qualifications
+- Functional Programming: Nix, Lean, Lisp
+- Research software development (reproducible environments, version control, CI)
+- Unix command line
+
+* Education
+** Bachelor of Science - Applied and Industrial Mathematics \hfill Sep. 2017 - Apr. 2023
+Minor: Computational Science \hfill
+University of Ontario Institute of Technology
+
+* Research Experience
+** Undergraduate Student Research Fellow \hfill Jun. 2022 - Aug. 2022
+Continued developing the simulation from my thesis
+- Tuned simulation parameters to optimize resource usage
+  in batch jobs on supercomputing clusters
+- Documented steps to setup and run my simulation
+- Upgraded the legacy FEniCS computing library to FEniCSx
+- Librated my Mac with NixOS, a Linux distro built around functional programming
+
+** Undergraduate Student Research Fellow \hfill Jun. 2021 - Aug. 2021
+Continued developing the simulation from my thesis
+- Ran containerized simulation on supercomputing cluster with Apptainer,
+  instead of the insecure Docker
+- Setup continuous integration (CI) to run my test
+  on virtual machineshosted on GitHub
+- Enhanced the reproducibility of my CI by generating lock files
+  for my conda environment
+
+** Thesis Student \hfill Sep. 2020 - Apr. 2021
+Title: Object Localization with Active Electrolocation
+\hfill Faculty of Science
+& [[http://claimlab.science.uoit.ca/people/#1452794375773-856791ac-e3ac][CLAIM]]
+
+Supervisor: [[http://faculty.uoit.ca/lewis][Greg Lewis]]
+- Containerized my simulations with Docker compose
+- Used shell scripting to set up my dev environment
+- Tracked and edited code effectively with git and vim
+- Used Org-mode in Emacs to author structured documents
+
+** Summer Research Student \hfill May 2019 - Aug. 2019
+Faculty of Science
+& [[http://claimlab.science.uoit.ca/people/#1452794375773-856791ac-e3ac][CLAIM]]
+- Project Title: The Mathematics of Politics
+- Supervisor: Dr. Sean Bohun
+- Researched ways to quantify voting power
+- Generated the voting power of the US electoral college in Python
+  ([[https://github.com/MaxCan-Code/powerindex][GitHub]])
+
+** Summer Research Student \hfill May 2018 - Aug. 2018
+Faculty of Engineering
+& [[http://siliconhall.info/people/#Research_Assistants_Interns][Silicon Hall]]
+- Project Title: Conductivity Manipulation
+  of Graphene-Infused PCL Electrospun Nanofiber
+- Supervisor: Dr. Amirkianoosh Kiani
+- Produced and measured nanofibers with lab equipment
+
+* Presentations
+- Max Sun. 2022. How to Run Numerical Simulations with FEniCSx.
+  In /Canadian Undergraduate Physics Conference 2022/. (15 minutes)
+
+- Max Sun. 2022. Lightning Talk: How Nix is better than Docker.
+  In /CppNorth 2022/.
+  https://twitter.com/CppNorth/status/1570102703329607681 (5 minutes)
+
+- Max Sun. 2021. Object Localization with Active Electrolocation.
+  In /Undergraduate Math and Physics Thesis Presentations/. (30 minutes)
+
+- Max Sun. 2020. Simulating the Geometry of Crystal Growth.
+  In /Canadian Undergraduate Mathematics Conference 2020/. (15 minutes)
+  # [[https://cumc.math.ca/2020/registration]]
+  # [[https://github.com/MaxCan-Code/CSCI-3010]]
+
+# - Azar Shakoori and Max Sun.2020.
+#   Using Slack for Course Communication and Discussion.
+#   In /3rd Symposium for Effective Teaching and Learning in the Sciences/
+  # [[http://edsymposium.science.uoit.ca]]
+
+- Max Sun. 2018. Conductivity Manipulation
+  of Graphene-Infused PCL Electrospun Nanofiber.
+  In /Student Research Showcase/ (Poster)
+
+* Awards
+- Undergraduate Student Research Fellow Award \hfill Jun 2022 - Jul 2022
+- Undergraduate Student Research Fellow Award \hfill Jun 2021 - Jul 2021
+- Natural Sciences and Engineering Research Council of
+  Canada Undergraduate Student Research Award (NSERC USRA) \hfill May 2019
+- Score of 4 in the Putnam Mathematical Competition \hfill Feb 2019
+- NSERC USRA  \hfill May 2018
+- Certificate of Achievement: Mathematical Contest in Modeling (MCM) \hfill
+  Apr 2018/19
+
+* Extra-curriculars
+- Executive of computer science club \hfill 2021
+- President of math club \hfill 2019
+
+* Skills
+- Functional Programming: Nix, Lean, Lisps
+- Research software development (reproducible environments, version control, CI)
+- Pandoc: converted documents between markup formats (Markdown, LaTeX, PDF, Org)
+- Unix command line
+- Terminal text editors: emacs, neovim, helix, kakoune

@@ -1,0 +1,56 @@
+#+options: toc:nil date:nil
+#+latex_header: \usepackage[margin=2cm, nohead]{geometry}
+#+title: Statement of Purpose
+
+I want to study in <grad school> so I can eventually make state of the art
+programming language techniques accessible
+to sofware developers and practitioners.
+To do so I'll need a strong foundation in type theory and dependently typed
+functional programming, which I wish to attain here
+
+I'm familiar with graduate level research, having gone through the process of
+writing an undergrad thesis myself.
+I've also gotten funded to continue the work on my thesis
+and present at conferences
+
+I spent the 2020-21 school year at Ontario Tech working with Prof. Greg
+Lewis on my thesis in modeling object location through active
+electrolocation in weakly electric fish with FEniCS.
+FEniCS is a popular open-source computing platform for solving partial
+differential equations (PDEs).
+We modelled the electrolocation as a PDE of an electric field perturbed by
+a dielectric object.
+I then reformulated the PDE as a variational problem and solved it with
+finite elements with FEniCS in Python.
+Initially I modified the demo program incrementally. However that approach
+made it difficult to change the model to use different mesh types or object
+geometries.
+So I refactored the program in a more functional style. The refactored
+program can fully simulate electric field perturbations by specifying just
+the defining features of the model, which made it easy to study the
+behaviour of the model under different conditions.
+After my thesis, I was awarded 2 fellowships to continue my work on it.
+During my fellowships I made my program more reproducible by generating a
+file that holds its exact dependencies.
+I also ran the model with more demanding parameters in a HPC cluster,
+using command line tools like ssh and Slurm.
+In my spare time, I rewrote my thesis code in Hy, a Lisp dialect that's
+embedded in Python, mainly for fun, but also made my program more functional
+
+Aside from research under supervision, I've conducted independently surveys
+on software reproducibility, Lisps/Schemes, functional languages,
+and theorem provers/proof assistants.
+My survey in software reproducibility resulted
+in a short conference talk comparing tools for reproducibility.
+I rewrote my thesis in a Python Lisp after my Lisp survey.
+I use Nix, a purely functional language to configure my operating system
+after looking into functional languages.
+I've used proposition as types and its elements as proofs
+after studying theorem provers
+
+In my graduate studies, I plan to present my original research in ACM
+Student Research Competitions at SIGPLAN conferences.
+To be ready to conduct original research, I'll study formal methods
+and apply them using theorem provers like Coq, Lean and Agda.
+I'll also study category theory, type theory, and their implementation
+in functional languages such as Haskell, Idris and Mercury
