@@ -1,0 +1,209 @@
+#+startup: beamer
+#+latex_class: beamer
+#+options: H:2 toc:nil
+#+latex_class_options: [draft]
+#+latex_header: \usepackage{mathtools}
+#+author: me
+# latex_header: \subtitle{Numerical Sims w/ FEniCSx}
+#+latex_header: \institute[CLAIM]{Collaborative Laboratory for
+#+latex_header: Applied and Interdisciplinary Mathematics (CLAIM)
+#+latex_header: \and OTU, Oshawa}
+#+latex_header: \titlegraphic{\includegraphics[height=0.3\textheight]
+#+latex_header: {pix/CUPC-2022-Logo-Cow-Round-Text.png}}
+#+beamer_header: \title[Numerical Sims w/ FEniCSx]
+#+beamer_header: {How to Run Numerical Simulations with FEniCSx}
+#+beamer_header: \date[CUPC 2022]{CUPC, October 2022}
+#+beamer_theme: Frankfurt
+
+# https://tex.stackexchange.com/a/84923
+
+\titlepage
+
+** About Me
+*** Computational scientist
+- Numerical partial differential equations (PDEs)
+*** Programming language enthusiast
+- Dependent types
+- Lisps/Schemes
+- Functional programming/Theorem provers
+
+** Outline
+\tableofcontents
+
+* Physical Problem
+** Electroreception
+***                                                                   :BMCOL:
+:PROPERTIES:
+:beamer_col: 0.48
+:END:
+**** Electric Sensing
+- Characterize environment from its electric field
+
+**** Weakly electric fish
+- generates field with EOD[fn:: Electric Organ Discharge]
+- senses perturbation on skin
+- locates object
+*** Fish fig                                                          :BMCOL:
+:PROPERTIES:
+:beamer_col: 0.35
+:END:
+#+caption: Electroreception (Wikipedia)
+[[https://upload.wikimedia.org/wikipedia/commons/2/20/Scene_analysis_in_electroreception.jpg]]
+
+* Formulate Model
+** Translate to Physics
+*** English \to Physics
+- EOD \to Plane of point charges
+- Object \to Dielectric constant
+- Perturbation = Object field - Empty field
+*** Now what                                                :B_ignoreheading:
+:PROPERTIES:
+:BEAMER_env: ignoreheading
+:END:
+\pause
+How do we solve this?
+
+\pause
+FEniCSx can help!
+
+* Simulate/Solve
+** Simulate it!
+*** FEM DUMP                                                          :BMCOL:
+:PROPERTIES:
+:BEAMER_col: 0.55
+:END:
+# https://jorgensd.github.io/dolfinx-tutorial/chapter1/fundamentals.html
+FEniCSx can ...
+#+attr_beamer: :overlay <alert@+>
+1. Make a mesh
+   - where we save our solution
+2. Object \to Dielectric constant
+   - mark location & value on mesh
+3. EOD \to Plane charge
+   - define as source term
+4. Solve \to Object field
+5. Same thing without object
+*** Mesh Fig                                                          :BMCOL:
+:PROPERTIES:
+:BEAMER_col: 0.48
+:END:
+#+caption: Mesh (and object)
+[[./pix/un-refn-mesh.jpeg]]
+\pause
+*** Perturbation                                               :B_alertblock:
+:PROPERTIES:
+:BEAMER_env: alertblock
+:END:
+Object field - Empty field
+
+* Results and Discussion
+** Visualize
+Cross section of 3D mesh
+\pause
+#+attr_latex: :height 0.7\textheight
+#+caption: Perturbation (and object)
+[[./pix/pert-sphere.jpeg]]
+** Convergence
+Empty field (point charges) has exact solution
+- finer mesh \(\implies\) lower error, hopefully
+- even finer mesh \to high performance computing
+\pause
+#+attr_latex: :height 0.5\textheight
+#+caption: Refined mesh
+[[./pix/refn-mesh.jpeg]]
+
+* Conclusion
+** Recap
+\tableofcontents
+# \tableofcontents[currentsection]
+
+** \secname
+2 key players
+- EOD
+- Dielectric object
+
+\pause
+Now what?
+
+\pause
+Your turn, I told you all the steps
+
+\pause
+Also my thesis with [[https://faculty.uoit.ca/lewis][Greg Lewis]]
+
+\pause
+https://faculty.uoit.ca/lewis
+
+https://github.com/MaxCan-Code/thesis
+
+** Questions?
+#+attr_latex: :height 0.8\textheight
+[[https://cupc.cap.ca/wp-content/uploads/2022/10/CUPC-2022-Logo-Cow-Round-Text.png]]
+
+* Appendix                                                       :B_appendix:
+:PROPERTIES:
+:BEAMER_env: appendix
+:END:
+** Future work
+- Stuck: Apptainer on Graham
+  - Read-only container \to MPI breaks
+  - MPI works outside
+** FEniCSx
+- Easy way to solve PDEs with FEM
+- DSL for variational form (UFL)
+- Python interface
+- FOSS
+
+: Learn more: "FEniCSx doc/tutorial"
+#+attr_latex: :height 0.5\textheight
+[[https://fenicsproject.org/pub/graphics/fenics_logo_text.svg]]
+
+** HPC
+- Apptainer
+- Slurm
+- Unix
+  - shell
+  - ssh
+
+** Pix
+#+attr_latex: :width 0.4\textwidth
+#+caption: Empty field
+[[./pix/empty-field.jpeg]]
+
+#+attr_latex: :width 0.4\textwidth
+#+caption: Perturbation w/ box
+[[./pix/pert-box.jpeg]]
+
+* FEM
+** BVP
+\[
+\epsilon _{e} \nabla ^{2}\underbrace{\psi _{e}}_{\text{Empty field}}
+= \underbrace{\sum q_{i} \delta (x_{i} )}_{\text{point sources}}
+\]
+- Field perturbed by dielectric object \( S\ ( \psi _{o} ) \):
+\[
+\nabla \cdotp (\epsilon \nabla \psi _{o} )=\sum q_{i} \delta (x_{i} ), \qquad
+\epsilon =\begin{cases}
+\epsilon _{i} & \text{internal to } S \\
+\epsilon _{e} & \text{external to } S
+\end{cases}
+\]
+\[ \underbrace{\delta \psi }_{\text{Perturbation}} =\psi _{o} -\psi _{e} \]
+- Natural (Neumann) BC: (\( \nabla \psi \cdotp \vec{n} = 0 \)) on boundary
+
+** Variational Formulation
+\[
+\nabla \cdotp (\epsilon \nabla \psi _{o} )=\sum q_{i} \delta (x_{i} )
+\]
+- Multiply the PDE by a function \( v \)
+- Integrate the resulting equation over the domain \( \Omega \)
+\[
+\int _{\Omega }[ \nabla \cdotp (\epsilon \nabla \psi _{o} )] v\ \mathrm{d} x
+= \int _{\Omega } fv\ \mathrm{d} x
+= \sum q_{i}\int _{\Omega } \delta (x_{i} )v\ \mathrm{d} x
+\]
+\[
+\int _{\Omega } \epsilon \nabla \psi_{o} \cdotp \nabla v\ \mathrm{d} x
+= \sum q_{i} v(x_{i} )
+\]
+- Weaker continuity requirement on \( \epsilon\psi_{o} \)
