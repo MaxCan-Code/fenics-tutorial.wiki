@@ -1,5 +1,5 @@
 * thesis
-object detection w/ E-field
+Goal: locate object w/ E-field
 compute changes in E-field
 done w/ <100 diff
 * theory
@@ -27,7 +27,7 @@ element size = integral in WF
 material jump discontinuity
 + internal bound weak form, non smooth coefficient ok
 point-wise error
-* methods
+* methods [0/1]
 ** fem (tut)
 [the-finite-element-method]
 the differentiation is moved from a (and u') to v by using integration by parts
@@ -65,7 +65,7 @@ lag multiplier if no source?
 small object for converging
 perturbations (around object)
 environment: coarse outside, decays 1/r^3 in Bab
-* visualization
+* visualization [0/2]
 filter: see shape of E-field (dipole)
 colors: show non-uniform decay
 contour: shape
@@ -78,12 +78,12 @@ filter low values
 charge plane normal to object
 z = 0
 *** TODO [#A-] check solution with analytical in Bab (7)
-** [#C] noise field
+** TODO [#C] noise field
 inside receptor
 environment
 multiple slow objects
 error smaller than noise
-* verification
+* verification [0/2]
 boundary error + point wise error
 ** TODO [#A] point-wise convergence
 where object centre would be
